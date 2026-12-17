@@ -3,467 +3,334 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Playberry 🍓</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
-
-:root {
-  --pink:#ffb6d0;
-  --purple:#c9b5ff;
-  --cream:#fff9f0;
-  --dark:#59445f;
-}
+:root{--pink:#f6aeca;--purple:#c6b1f5;--cream:#fff9f0;--ink:#654e70}
 *{box-sizing:border-box}
-body{
- margin:0;
- font-family:'Nunito',sans-serif;
- color:var(--dark);
- background:linear-gradient(135deg,#fff0f6,#f4edff,#fff9ee);
- min-height:100vh;
-}
-button{font-family:inherit;cursor:pointer;border:0}
-header{
- display:flex;justify-content:space-between;align-items:center;
- padding:18px 7%;position:sticky;top:0;z-index:5;
- background:#fff9f0dd;backdrop-filter:blur(12px);
- border-bottom:1px solid #ffffff;
-}
-.logo{font-size:25px;font-weight:900;color:#dc79a6}
-.logo span{font-size:24px}
-.music{
- background:white;border-radius:30px;padding:10px 17px;
- color:#a36bb5;font-weight:800;box-shadow:0 4px 12px #d9c6dc55
-}
-.hero{text-align:center;padding:55px 15px 30px}
-.hero .strawberry{font-size:48px}
-.hero h1{font-size:clamp(38px,8vw,65px);margin:5px;color:#d979a5;font-weight:900}
-.hero p{color:#927c9c;font-weight:700}
-.tag{
- display:inline-block;background:white;padding:8px 18px;
- border-radius:30px;color:#a47ab3;font-size:13px;font-weight:900
-}
-.stats{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:22px}
-.stat{
- background:#fff;border-radius:18px;padding:12px 22px;
- box-shadow:0 5px 15px #d7c5df44;font-weight:900
-}
-main{max-width:1050px;margin:auto;padding:15px 20px 60px}
-.section-title{text-align:center;margin:20px 0 25px}
-.section-title h2{font-size:27px;margin:0;color:#9876b6}
-.section-title p{color:#a38eaa;font-size:14px}
-.games{
- display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
- gap:18px
-}
-.game-card{
- background:#fff;border-radius:25px;padding:20px;text-align:center;
- box-shadow:0 7px 22px #d5bfdc55;transition:.2s;
- border:2px solid white
-}
-.game-card:hover{transform:translateY(-6px);border-color:#f8c4da}
-.game-icon{font-size:55px;background:#fff1f6;border-radius:20px;padding:18px}
-.game-card h3{margin:14px 0 4px}
-.game-card p{font-size:13px;color:#a28da8;min-height:35px}
-.play{
- background:linear-gradient(100deg,#ffb6d0,#c9b5ff);
- color:white;border-radius:30px;padding:11px 25px;
- font-weight:900;width:100%;font-size:14px
-}
-#gameArea{
- display:none;background:white;border-radius:25px;padding:22px;
- margin-top:25px;text-align:center;box-shadow:0 8px 25px #d5bfdc55
-}
-#gameArea h2{color:#cf7fa9}
-.close{
- float:right;background:#fff0f6;color:#bc76a0;
- border-radius:20px;padding:8px 14px;font-weight:900
-}
-#gameContent{clear:both;padding:12px 0;min-height:180px}
-.score{font-weight:900;color:#ad83c0;margin:10px}
-.bubble{
- display:inline-flex;align-items:center;justify-content:center;
- width:65px;height:65px;border-radius:50%;
- margin:7px;background:#ffd1e2;box-shadow:inset -5px -6px #f2a9c5;
- font-size:25px;cursor:pointer;animation:float 2s infinite alternate
-}
-@keyframes float{to{transform:translateY(-5px)}}
-.memory-grid{
- display:grid;grid-template-columns:repeat(4,1fr);
- gap:8px;max-width:350px;margin:15px auto
-}
-.memory-card{
- background:#f4eaff;border-radius:14px;aspect-ratio:1;
- font-size:27px;color:#a47bb6;font-weight:900
-}
-.memory-card.open{background:#fff0f6}
-.mole-grid{
- display:grid;grid-template-columns:repeat(3,1fr);
- gap:12px;max-width:330px;margin:15px auto
-}
-.hole{
- background:#f2e6ff;border-radius:50%;aspect-ratio:1;
- font-size:32px
-}
-.hole.active{background:#ffe2ed}
-.action-btn{
- background:#f5eaff;color:#9c73b3;border-radius:20px;
- padding:11px 20px;font-weight:900;margin:5px
-}
-#numberBoard{
- display:grid;grid-template-columns:repeat(4,1fr);
- gap:7px;max-width:320px;margin:15px auto;
- background:#eadff0;padding:8px;border-radius:15px
-}
-.tile{
- background:#fff9f0;border-radius:10px;aspect-ratio:1;
- display:grid;place-items:center;font-size:22px;font-weight:900
-}
-.tile.filled{background:#ffd9e8}
-.prize{font-size:65px;margin:15px}
-footer{text-align:center;color:#aa91ae;padding:25px;font-size:13px}
-@media(max-width:500px){
- header{padding:14px 5%}
- .hero{padding-top:35px}
- main{padding:10px 14px 40px}
- .game-card{padding:16px}
-}
+body{margin:0;background:linear-gradient(135deg,#fff0f6,#f2edff,#fff9ed);font-family:Nunito,sans-serif;color:var(--ink);min-height:100vh}
+button,input{font:inherit}
+button{cursor:pointer;border:0}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 6%;background:#fff9f0eF;position:sticky;top:0;z-index:5;backdrop-filter:blur(10px)}
+.logo{font-size:25px;font-weight:900;color:#d779a4}
+.music,.softbtn{background:white;color:#9c76b2;padding:10px 16px;border-radius:30px;font-weight:900;box-shadow:0 4px 12px #d8c7df55}
+main{max-width:950px;margin:auto;padding:22px 16px 55px}
+.screen{display:none}
+.screen.active{display:block}
+.hero{text-align:center;padding:65px 12px 35px}
+.hero .fruit{font-size:65px}
+.hero h1{font-size:clamp(43px,9vw,70px);color:#d779a4;margin:8px 0;font-weight:900}
+.hero p{color:#a48eaa;font-weight:700}
+.tag{display:inline-block;background:white;border-radius:30px;padding:8px 16px;font-size:12px;font-weight:900;color:#a77ab6}
+.primary{background:linear-gradient(100deg,#f4a9c8,#bca4ed);color:white;padding:14px 35px;border-radius:30px;font-weight:900;box-shadow:0 7px 16px #d7b9dc66}
+.primary:active,.softbtn:active{transform:scale(.97)}
+.panel{background:#fff;border:2px solid white;border-radius:25px;padding:22px;box-shadow:0 8px 25px #d9c8df55;margin:15px 0}
+.center{text-align:center}
+h2{color:#a17ab8}
+input{width:100%;padding:14px;border:2px solid #f4d7e5;border-radius:15px;outline:none;margin:12px 0;color:var(--ink)}
+input:focus{border-color:#c4a9ec}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:13px}
+.card{background:white;border:2px solid white;border-radius:22px;padding:17px;text-align:center;box-shadow:0 5px 17px #d9c8df55}
+.card .emoji{font-size:42px}
+.card h3{margin:8px 0 3px}
+.card p{font-size:12px;color:#a48eaa;min-height:30px}
+.card button{background:#f9e8f1;color:#a66d94;padding:9px 15px;border-radius:20px;font-weight:900}
+.levels{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin:20px 0}
+.level{aspect-ratio:1;border-radius:15px;background:#f0eafa;color:#9877b0;font-weight:900;font-size:15px}
+.level.open{background:#ffe2ed;color:#bd7199}
+.level.done{background:#dff5e9;color:#579779}
+.level:disabled{opacity:.65;cursor:not-allowed}
+.gamebox{text-align:center;min-height:250px}
+.game-emoji{font-size:65px;margin:12px}
+.bigbtn{font-size:24px;background:#fff0f6;border:2px solid #f6d8e6;border-radius:22px;padding:20px;margin:8px;color:#a76e98;min-width:90px}
+.bigbtn:active{transform:scale(.94)}
+.stats{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:12px}
+.pill{background:#fff0f6;border-radius:20px;padding:9px 15px;font-weight:900;font-size:13px}
+.reaction{font-size:52px;margin:10px}
+#notice{font-size:18px;font-weight:900;color:#b779a4}
+.memorygrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:340px;margin:16px auto}
+.mem{aspect-ratio:1;border-radius:13px;background:#eee5fa;font-size:25px;color:#9978b4}
+.mem.flipped{background:#ffe5ef}
+footer{text-align:center;color:#aa91ae;padding:25px;font-size:12px}
+@media(max-width:420px){.levels{gap:6px}.level{border-radius:10px}.card{padding:13px}}
 </style>
 </head>
 <body>
 <header>
  <div class="logo">🍓 playberry</div>
- <button class="music" id="musicBtn" onclick="toggleMusic()">🎵 Music: OFF</button>
+ <button class="music" id="musicBtn">🎵 Music OFF</button>
 </header>
 
-<section class="hero">
- <div class="strawberry">🍓 ✨ 🍓</div>
- <div class="tag">WELCOME TO YOUR LITTLE ARCADE</div>
- <h1>Playberry!</h1>
- <p>little games, big fun. ♡</p>
- <div class="stats">
-  <div class="stat">🏆 Best score: <span id="best">0</span></div>
-  <div class="stat">🎮 Games played: <span id="played">0</span></div>
+<main>
+<section id="welcome" class="screen active">
+ <div class="hero">
+  <div class="fruit">🍓 ✨ 🍓</div>
+  <div class="tag">YOUR LITTLE HAPPY PLACE</div>
+  <h1>Playberry!</h1>
+  <p>little games, big fun. ♡</p>
+  <p>Ready for a little adventure?</p>
+  <button class="primary" onclick="showScreen('profile')">PLAY NOW ♡</button>
+  <p style="font-size:12px">🎀 cute games · happy moments · sweet rewards</p>
  </div>
 </section>
 
-<main>
- <div class="section-title">
-  <h2>♡ choose your game ♡</h2>
-  <p>A little fun break just for you!</p>
+<section id="profile" class="screen">
+ <div class="panel center">
+  <div class="game-emoji">🐰</div>
+  <h2>First, what's your nickname?</h2>
+  <p>Let's make your little player profile!</p>
+  <input id="nickname" maxlength="18" placeholder="Enter your nickname..." autocomplete="off">
+  <button class="primary" onclick="saveNickname()">LET'S PLAY! ♡</button>
  </div>
+</section>
 
- <div class="games">
-  <div class="game-card">
-   <div class="game-icon">🫧</div>
-   <h3>Bubble Pop</h3>
-   <p>Pop as many bubbles as you can!</p>
-   <button class="play" onclick="startGame('bubble')">PLAY NOW ♡</button>
-  </div>
-  <div class="game-card">
-   <div class="game-icon">🧸</div>
-   <h3>Memory Match</h3>
-   <p>Find all the matching cute cards.</p>
-   <button class="play" onclick="startGame('memory')">PLAY NOW ♡</button>
-  </div>
-  <div class="game-card">
-   <div class="game-icon">🐹</div>
-   <h3>Whack-a-Mole</h3>
-   <p>Tap the little hamster before time runs out!</p>
-   <button class="play" onclick="startGame('mole')">PLAY NOW ♡</button>
-  </div>
-  <div class="game-card">
-   <div class="game-icon">🔢</div>
-   <h3>Number Merge</h3>
-   <p>Combine matching numbers to reach 2048.</p>
-   <button class="play" onclick="startGame('merge')">PLAY NOW ♡</button>
-  </div>
-  <div class="game-card">
-   <div class="game-icon">🎁</div>
-   <h3>Lucky Claw</h3>
-   <p>Try your luck and win a virtual prize!</p>
-   <button class="play" onclick="startGame('claw')">PLAY NOW ♡</button>
+<section id="home" class="screen">
+ <div class="panel center">
+  <div class="game-emoji">🌷</div>
+  <h2 id="hello">Welcome!</h2>
+  <p>Choose a game and have fun!</p>
+  <div class="stats">
+   <span class="pill">🏆 <span id="totalStars">0</span> stars</span>
+   <span class="pill">🎮 <span id="totalDone">0</span> levels completed</span>
   </div>
  </div>
+ <h2 class="center">♡ THE LITTLE ARCADE ♡</h2>
+ <div class="grid" id="games"></div>
+</section>
 
- <section id="gameArea">
-  <button class="close" onclick="closeGame()">✕ Close</button>
+<section id="levels" class="screen">
+ <button class="softbtn" onclick="showScreen('home')">← Games</button>
+ <div class="panel center">
+  <div class="game-emoji" id="levelEmoji">🍓</div>
+  <h2 id="levelTitle">Choose a level</h2>
+  <p>Complete a level to unlock the next one!</p>
+  <div class="stats"><span class="pill" id="progressText">0 / 20 completed</span></div>
+  <div class="levels" id="levelGrid"></div>
+ </div>
+</section>
+
+<section id="play" class="screen">
+ <button class="softbtn" onclick="showLevels()">← Levels</button>
+ <div class="panel gamebox">
+  <div class="tag" id="gameTag">LEVEL 1</div>
+  <h2 id="gameTitle">Game</h2>
+  <div class="stats">
+   <span class="pill" id="taskText">Goal: 5</span>
+   <span class="pill" id="timeText">⏱ 20</span>
+   <span class="pill" id="scoreText">⭐ 0</span>
+  </div>
   <div id="gameContent"></div>
- </section>
+  <div id="notice"></div>
+  <div id="reaction"></div>
+  <button class="primary" id="retryBtn" style="display:none" onclick="startLevel()">TRY AGAIN ♡</button>
+  <button class="primary" id="nextBtn" style="display:none" onclick="nextLevel()">NEXT LEVEL →</button>
+ </div>
+</section>
 </main>
-
 <footer>made with ♡ and strawberries · playberry 🍓</footer>
 
 <script>
-let best=Number(localStorage.getItem('pbBest')||0);
-let played=Number(localStorage.getItem('pbPlayed')||0);
-let timers=[];
-let musicOn=false, audio=null, musicTimer=null, note=0;
-let totalScore=0;
+const games=[
+ {id:'bubble',name:'Bubble Pop',emoji:'🫧',desc:'Pop the floating bubbles!'},
+ {id:'memory',name:'Memory Match',emoji:'🧸',desc:'Find the matching cards!'},
+ {id:'mole',name:'Whack-a-Mole',emoji:'🐹',desc:'Catch the little hamster!'},
+ {id:'merge',name:'Number Match',emoji:'🔢',desc:'Find the matching numbers!'},
+ {id:'claw',name:'Lucky Claw',emoji:'🎁',desc:'Grab a surprise prize!'},
+ {id:'kitty',name:'Catch the Kitty',emoji:'🐱',desc:'Catch the cute kitty!'},
+ {id:'cake',name:'Cake Decorating',emoji:'🍰',desc:'Follow the sweet recipe!'},
+ {id:'butterfly',name:'Butterfly Catch',emoji:'🦋',desc:'Catch the butterflies!'},
+ {id:'berry',name:'Strawberry Collector',emoji:'🍓',desc:'Collect the strawberries!'},
+ {id:'color',name:'Color Match',emoji:'🌈',desc:'Pick the correct color!'}
+];
+let player=localStorage.getItem('pbName')||'';
+let progress=JSON.parse(localStorage.getItem('pbProgress')||'{}');
+let current=null,level=1,score=0,time=20,interval=null,timeout=null,locked=false;
+let audio=null,musicOn=false,musicLoop=null,musicIndex=0;
+const melodies=[523,659,784,659,587,698,880,698,523,587,659,784];
 
-function updateStats(){
- document.getElementById('best').textContent=best;
- document.getElementById('played').textContent=played;
+function save(){localStorage.setItem('pbProgress',JSON.stringify(progress))}
+function showScreen(id){
+ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ window.scrollTo(0,0);
 }
-updateStats();
-
-function clearTimers(){
- timers.forEach(clearInterval);timers.forEach(clearTimeout);
- timers=[];
+function saveNickname(){
+ const n=document.getElementById('nickname').value.trim().replace(/[<>]/g,'').slice(0,18);
+ if(!n){alert('Please enter a nickname!');return}
+ player=n;localStorage.setItem('pbName',player);renderHome();showScreen('home');
 }
-function timer(fn,ms){let t=setInterval(fn,ms);timers.push(t);return t}
-function later(fn,ms){let t=setTimeout(fn,ms);timers.push(t);return t}
-function sound(freq=600,duration=.1){
+if(player){document.getElementById('nickname').value=player}
+function renderHome(){
+ document.getElementById('hello').textContent='Hello, '+player+'! 💗';
+ let done=Object.values(progress).reduce((a,b)=>a+b.length,0);
+ document.getElementById('totalDone').textContent=done;
+ document.getElementById('totalStars').textContent=done*3;
+ document.getElementById('games').innerHTML=games.map(g=>`
+ <div class="card">
+  <div class="emoji">${g.emoji}</div><h3>${g.name}</h3>
+  <p>${g.desc}</p>
+  <button onclick="openLevels('${g.id}')">PLAY ♡</button>
+ </div>`).join('');
+}
+function openLevels(id){
+ current=games.find(g=>g.id===id);
+ if(!progress[id])progress[id]=[];
+ document.getElementById('levelEmoji').textContent=current.emoji;
+ document.getElementById('levelTitle').textContent=current.name;
+ let done=progress[id].length;
+ document.getElementById('progressText').textContent=done+' / 20 completed';
+ document.getElementById('levelGrid').innerHTML=Array.from({length:20},(_,i)=>{
+  let n=i+1,complete=progress[id].includes(n),open=n===1||progress[id].includes(n-1);
+  return `<button class="level ${complete?'done':open?'open':''}" ${open?'':'disabled'} onclick="chooseLevel(${n})">${complete?'⭐':open?n:'🔒'}</button>`;
+ }).join('');
+ showScreen('levels');
+}
+function showLevels(){openLevels(current.id)}
+function chooseLevel(n){level=n;startLevel();showScreen('play')}
+function beep(freq=650,duration=.12){
  try{
-  const a=audio||new (window.AudioContext||window.webkitAudioContext)();
-  if(!audio)audio=a;
-  const o=a.createOscillator(),g=a.createGain();
-  o.connect(g);g.connect(a.destination);
-  o.frequency.value=freq;o.type='sine';
-  g.gain.setValueAtTime(.06,a.currentTime);
-  g.gain.exponentialRampToValueAtTime(.001,a.currentTime+duration);
-  o.start();o.stop(a.currentTime+duration);
+  audio=audio||new(window.AudioContext||window.webkitAudioContext)();
+  const o=audio.createOscillator(),g=audio.createGain();
+  o.type='sine';o.frequency.value=freq;o.connect(g);g.connect(audio.destination);
+  g.gain.setValueAtTime(.055,audio.currentTime);
+  g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+duration);
+  o.start();o.stop(audio.currentTime+duration);
  }catch(e){}
 }
 function toggleMusic(){
  musicOn=!musicOn;
- document.getElementById('musicBtn').textContent=
-  musicOn?'🎵 Music: ON':'🎵 Music: OFF';
+ document.getElementById('musicBtn').textContent=musicOn?'🎵 Music ON':'🎵 Music OFF';
  if(musicOn){
-  try{
-   audio=audio||new (window.AudioContext||window.webkitAudioContext)();
-   audio.resume();
-   const melody=[523,659,784,659,587,659,523,440];
-   musicTimer=setInterval(()=>{
-    if(!musicOn)return;
-    sound(melody[note%melody.length],.28);
-    note++;
-   },380);
-  }catch(e){}
+  audio=audio||new(window.AudioContext||window.webkitAudioContext)();audio.resume();
+  musicLoop=setInterval(()=>{beep(melodies[musicIndex++%melodies.length],.28)},430);
+ }else clearInterval(musicLoop);
+}
+document.getElementById('musicBtn').onclick=toggleMusic;
+function stopGame(){clearInterval(interval);clearTimeout(timeout);interval=null;timeout=null}
+function startLevel(){
+ stopGame();score=0;time=Math.max(12,24-Math.floor((level-1)/2));locked=false;
+ document.getElementById('gameTag').textContent='LEVEL '+level;
+ document.getElementById('gameTitle').textContent=current.name;
+ document.getElementById('taskText').textContent='Goal: '+goal();
+ document.getElementById('timeText').textContent='⏱ '+time;
+ document.getElementById('scoreText').textContent='⭐ 0';
+ document.getElementById('notice').textContent='';
+ document.getElementById('reaction').textContent='';
+ document.getElementById('retryBtn').style.display='none';
+ document.getElementById('nextBtn').style.display='none';
+ buildGame();
+ interval=setInterval(()=>{
+  time--;document.getElementById('timeText').textContent='⏱ '+time;
+  if(time<=0)finish(false);
+ },1000);
+}
+function goal(){return 5+Math.floor((level-1)*1.25)}
+function updateScore(){
+ document.getElementById('scoreText').textContent='⭐ '+score;
+ if(score>=goal())finish(true);
+}
+function button(emoji,fn){
+ let b=document.createElement('button');b.className='bigbtn';b.textContent=emoji;b.onclick=fn;return b;
+}
+function addTapGame(emoji,wrongEmoji){
+ let box=document.getElementById('gameContent');
+ box.innerHTML=`<div class="game-emoji">${emoji}</div><p>Tap ${emoji} ${goal()} times before time runs out!</p><div id="tapButtons"></div>`;
+ let area=document.getElementById('tapButtons');
+ for(let i=0;i<4;i++){
+  let e=i===0?emoji:wrongEmoji[Math.floor(Math.random()*wrongEmoji.length)];
+  let b=button(e,()=>{
+   if(locked)return;
+   if(e===emoji){score++;beep(720);updateScore();b.textContent='✨'}
+   else{beep(220);b.textContent='💨'}
+   setTimeout(()=>{if(b.isConnected)b.textContent=e},220);
+  });
+  area.appendChild(b);
+ }
+}
+function buildGame(){
+ const id=current.id,box=document.getElementById('gameContent');
+ if(['bubble','mole','kitty','butterfly','berry'].includes(id)){
+  const data={
+   bubble:['🫧',['🌸','💗','⭐']],
+   mole:['🐹',['🌷','🍄','🐰']],
+   kitty:['🐱',['🐶','🐻','🐸']],
+   butterfly:['🦋',['🌼','🌸','🍀']],
+   berry:['🍓',['🍒','🍇','🍉']]
+  }[id];
+  addTapGame(data[0],data[1]);return;
+ }
+ if(id==='claw'){
+  box.innerHTML='<div class="game-emoji">🎁</div><p>Tap the claw to grab prizes! Reach your goal!</p>';
+  let b=button('🕹️',()=>{if(locked)return;score++;beep(800);b.textContent=['🧸','🍓','🐰','🎀'][Math.floor(Math.random()*4)];updateScore()});
+  box.appendChild(b);return;
+ }
+ if(id==='cake'){
+  const items=['🍓','🍰','🍒','🧁','🍫','🍬'];
+  let sequence=Array.from({length:goal()},()=>items[Math.floor(Math.random()*items.length)]);
+  let pos=0;
+  box.innerHTML=`<div class="game-emoji">🎂</div><p>Decorate the cake! Follow the ingredients shown below.</p><h2 id="recipe">${sequence.join(' ')}</h2><div id="cakeButtons"></div>`;
+  items.forEach(e=>box.querySelector('#cakeButtons').appendChild(button(e,()=>{
+   if(locked)return;
+   if(e===sequence[pos]){pos++;score++;beep(700);updateScore();document.getElementById('recipe').textContent=sequence.slice(pos).join(' ')||'Beautiful cake!'}
+   else{beep(200);document.getElementById('notice').textContent='Oops! Check the recipe again.'}
+  })));
+  return;
+ }
+ if(id==='color'){
+  let colors=['pink','purple','blue','yellow','green'];
+  let emojis=['🩷','💜','🩵','💛','💚'];
+  let correct=0;
+  function round(){
+   if(locked)return;
+   correct=Math.floor(Math.random()*colors.length);
+   document.getElementById('colorQuestion').textContent='Tap '+colors[correct]+'!';
+  }
+  box.innerHTML='<div class="game-emoji">🌈</div><p>Choose the color named!</p><h2 id="colorQuestion"></h2><div id="colorButtons"></div>';
+  emojis.forEach((e,i)=>box.querySelector('#colorButtons').appendChild(button(e,()=>{
+   if(locked)return;
+   if(i===correct){score++;beep(750);updateScore();round()}else{beep(220)}
+  })));
+  round();return;
+ }
+ if(id==='merge'){
+  let nums=[2,4,8,16,32,64,128];
+  let target=nums[Math.min(6,Math.floor((level-1)/3))];
+  box.innerHTML=`<div class="game-emoji">🔢</div><p>Find the number ${target}!</p><div id="numberButtons"></div>`;
+  for(let i=0;i<6;i++){
+   let n=i===Math.floor(Math.random()*6)?target:nums[Math.floor(Math.random()*nums.length)];
+   box.querySelector('#numberButtons').appendChild(button(n,()=>{
+    if(locked)return;
+    if(n===target){score++;beep(750);updateScore();}else beep(220);
+    n=nums[Math.floor(Math.random()*nums.length)];b.textContent=n;
+   }));
+   var b=box.querySelector('#numberButtons').lastChild;
+  }
+ }
+}
+function finish(win){
+ if(locked)return;locked=true;stopGame();
+ const notice=document.getElementById('notice'),reaction=document.getElementById('reaction');
+ if(win){
+  if(!progress[current.id])progress[current.id]=[];
+  if(!progress[current.id].includes(level))progress[current.id].push(level);
+  save();beep(900,.25);
+  notice.textContent='YOOHOO! YOU DID IT!';
+  reaction.innerHTML='<div class="reaction">🥳🎉⭐</div><b>Level '+level+' completed! You are amazing!</b>';
+  document.getElementById('nextBtn').style.display=level<20?'inline-block':'none';
+  if(level===20)reaction.innerHTML+='<p>🏆 YOU FINISHED ALL 20 LEVELS! 🏆</p>';
  }else{
-  clearInterval(musicTimer);
+  notice.textContent='AWWW, NOT QUITE!';
+  reaction.innerHTML='<div class="reaction">🥺💗</div><b>Don't give up! You can try again!</b>';
+  document.getElementById('retryBtn').style.display='inline-block';
  }
+ document.getElementById('taskText').textContent=win?'⭐ LEVEL WON':'TRY AGAIN';
 }
-function addScore(n){
- totalScore+=n;
- if(totalScore>best){
-  best=totalScore;
-  localStorage.setItem('pbBest',best);
- }
- updateStats();
+function nextLevel(){
+ if(level<20){level++;startLevel()}
+ else showLevels();
 }
-function openArea(title,html){
- const area=document.getElementById('gameArea');
- area.style.display='block';
- document.getElementById('gameContent').innerHTML=
-  `<h2>${title}</h2>${html}`;
- area.scrollIntoView({behavior:'smooth',block:'center'});
-}
-function closeGame(){
- clearTimers();
- document.getElementById('gameArea').style.display='none';
-}
-function startGame(type){
- clearTimers();
- totalScore=0;
- played++;
- localStorage.setItem('pbPlayed',played);
- updateStats();
- if(type==='bubble')bubbleGame();
- if(type==='memory')memoryGame();
- if(type==='mole')moleGame();
- if(type==='merge')mergeGame();
- if(type==='claw')clawGame();
-}
-
-function bubbleGame(){
- let score=0,time=20;
- openArea('🫧 Bubble Pop',`
-  <p>Pop the bubbles! You have 20 seconds.</p>
-  <div class="score">Score: <span id="s">0</span> · Time: <span id="t">20</span></div>
-  <div id="bubbles"></div>
-  <button class="action-btn" onclick="bubbleGame()">Restart</button>
- `);
- const emojis=['🩷','💜','🩵','💛','🤍'];
- function addBubble(){
-  const b=document.createElement('button');
-  b.className='bubble';
-  b.textContent=emojis[Math.floor(Math.random()*emojis.length)];
-  b.onclick=()=>{
-   if(time<=0)return;
-   score++;sound(700+score*10);
-   document.getElementById('s').textContent=score;
-   b.remove();addBubble();
-  };
-  document.getElementById('bubbles').appendChild(b);
- }
- for(let i=0;i<8;i++)addBubble();
- timer(()=>{
-  time--;document.getElementById('t').textContent=time;
-  if(time<=0){
-   clearTimers();addScore(score);
-   document.getElementById('bubbles').innerHTML=
-    `<h3>Time's up! 🎉</h3><p>You popped ${score} bubbles!</p>`;
-  }
- },1000);
-}
-
-function memoryGame(){
- const icons=['🍓','🐰','🌷','🍰','🐱','🧸','🍒','🦋'];
- let deck=[...icons,...icons].sort(()=>Math.random()-.5);
- let first=null,lock=false,matches=0,moves=0;
- openArea('🧸 Memory Match',`
-  <p>Find all matching pairs!</p>
-  <div class="score">Moves: <span id="moves">0</span></div>
-  <div class="memory-grid" id="memory"></div>
- `);
- deck.forEach((emoji,i)=>{
-  let b=document.createElement('button');
-  b.className='memory-card';b.textContent='?';
-  b.onclick=()=>{
-   if(lock||b.classList.contains('open')||b.dataset.done)return;
-   b.textContent=emoji;b.classList.add('open');sound(550);
-   if(!first){first={b,emoji};return}
-   moves++;document.getElementById('moves').textContent=moves;
-   if(first.emoji===emoji){
-    first.b.dataset.done='1';b.dataset.done='1';
-    first=null;matches++;
-    if(matches===8){
-     addScore(Math.max(10,100-moves));
-     document.getElementById('memory').innerHTML=
-      `<h3>You matched them all! 🎉</h3><p>Moves: ${moves}</p>`;
-    }
-   }else{
-    lock=true;let old=first.b;first=null;
-    later(()=>{old.textContent='?';b.textContent='?';
-     old.classList.remove('open');b.classList.remove('open');lock=false;
-    },700);
-   }
-  };
-  document.getElementById('memory').appendChild(b);
- });
-}
-
-function moleGame(){
- let score=0,time=20,active=-1;
- openArea('🐹 Whack-a-Mole',`
-  <p>Tap the hamster when it appears!</p>
-  <div class="score">Score: <span id="ms">0</span> · Time: <span id="mt">20</span></div>
-  <div class="mole-grid" id="moles"></div>
- `);
- const grid=document.getElementById('moles');
- for(let i=0;i<9;i++){
-  let b=document.createElement('button');b.className='hole';b.textContent='🌸';
-  b.onclick=()=>{
-   if(i===active&&time>0){
-    score++;sound(800);document.getElementById('ms').textContent=score;
-    b.textContent='🌸';active=-1;
-   }
-  };
-  grid.appendChild(b);
- }
- function show(){
-  [...grid.children].forEach(b=>{b.textContent='🌸';b.classList.remove('active')});
-  active=Math.floor(Math.random()*9);
-  grid.children[active].textContent='🐹';
-  grid.children[active].classList.add('active');
- }
- show();timer(show,650);
- timer(()=>{
-  time--;document.getElementById('mt').textContent=time;
-  if(time<=0){
-   clearTimers();active=-1;addScore(score);
-   grid.innerHTML=`<h3>Great job! 🐹</h3><p>You got ${score} points!</p>`;
-  }
- },1000);
-}
-
-function mergeGame(){
- let board=Array(16).fill(0),score=0;
- function spawn(){
-  let empty=board.map((v,i)=>v===0?i:-1).filter(i=>i>=0);
-  if(empty.length)board[empty[Math.floor(Math.random()*empty.length)]]=Math.random()<.9?2:4;
- }
- function draw(){
-  let html=board.map((v,i)=>
-   `<button class="tile ${v?'filled':''}" onclick="mergeTap(${i})">${v||''}</button>`
-  ).join('');
-  document.getElementById('numberBoard').innerHTML=html;
-  document.getElementById('mergeScore').textContent=score;
- }
- function slide(row){
-  let a=row.filter(x=>x),out=[];
-  for(let i=0;i<a.length;i++){
-   if(a[i]===a[i+1]){out.push(a[i]*2);score+=a[i]*2;i++}
-   else out.push(a[i]);
-  }
-  while(out.length<4)out.push(0);
-  return out;
- }
- function move(dir){
-  let old=board.join(',');
-  for(let n=0;n<4;n++){
-   let ids=[];
-   for(let k=0;k<4;k++){
-    if(dir==='left')ids.push(n*4+k);
-    if(dir==='right')ids.push(n*4+3-k);
-    if(dir==='up')ids.push(k*4+n);
-    if(dir==='down')ids.push((3-k)*4+n);
-   }
-   let row=slide(ids.map(i=>board[i]));
-   ids.forEach((id,k)=>board[id]=row[k]);
-  }
-  if(old!==board.join(',')){spawn();sound(450);draw()}
-  if(!board.includes(0)){
-   document.getElementById('mergeMsg').textContent='Board full! Start a new game ♡';
-  }
- }
- window.mergeTap=(i)=>{
-  // Tap controls are available through the buttons below.
-  sound(400);
- };
- board[5]=2;spawn();
- openArea('🔢 Number Merge',`
-  <p>Use the arrows to combine matching numbers.</p>
-  <div class="score">Score: <span id="mergeScore">0</span></div>
-  <div id="numberBoard"></div>
-  <div>
-   <button class="action-btn" onclick="window.mergeMove('up')">⬆️</button><br>
-   <button class="action-btn" onclick="window.mergeMove('left')">⬅️</button>
-   <button class="action-btn" onclick="window.mergeMove('down')">⬇️</button>
-   <button class="action-btn" onclick="window.mergeMove('right')">➡️</button>
-  </div>
-  <p id="mergeMsg"></p>
-  <button class="action-btn" onclick="startGame('merge')">New game</button>
- `);
- window.mergeMove=move;
- draw();
-}
-
-function clawGame(){
- const prizes=['🧸','🐰','🍓','🌷','🐱','🍰','🦋','💗'];
- let tries=5;
- openArea('🎁 Lucky Claw',`
-  <p>Try to grab a surprise prize!</p>
-  <div class="prize" id="prize">🎀</div>
-  <div class="score">Chances left: <span id="tries">5</span></div>
-  <button class="action-btn" id="grab">GRAB A PRIZE!</button>
-  <p id="clawMsg">Good luck! ♡</p>
- `);
- document.getElementById('grab').onclick=()=>{
-  if(tries<=0)return;
-  tries--;document.getElementById('tries').textContent=tries;
-  let prize=prizes[Math.floor(Math.random()*prizes.length)];
-  document.getElementById('prize').textContent='🎁';
-  sound(500);
-  later(()=>{
-   document.getElementById('prize').textContent=prize;
-   document.getElementById('clawMsg').textContent='You won a cute prize! ♡';
-   sound(850);addScore(10);
-   if(tries===0)document.getElementById('clawMsg').textContent='All done! Thanks for playing! 🎀';
-  },500);
- };
-}
+if(player){renderHome();showScreen('welcome')}
 </script>
 </body>
 </html>
