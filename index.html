@@ -7,383 +7,344 @@
 <title>Playberry 🍓</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+:root{--pink:#ef91b9;--dark:#80546f;--pale:#fff0f6;--purple:#e9dcff;--white:#fff}
 *{box-sizing:border-box}
-body{margin:0;font-family:Nunito,sans-serif;background:linear-gradient(135deg,#ffe5f0,#eee4ff);color:#684b70;min-height:100vh}
-button{font-family:inherit;border:0;cursor:pointer;font-weight:900;color:#684b70}
-button:active{transform:scale(.96)}
-header{text-align:center;padding:20px 12px 5px}
-.logo{font-size:34px;font-weight:900;color:#e66b9b}
-.sub{font-size:13px;color:#987b9d}
-main{max-width:850px;margin:auto;padding:15px}
-.panel{background:#ffffffdf;border:2px solid white;border-radius:25px;padding:22px;box-shadow:0 8px 25px #b98bb322;margin:12px 0}
+body{margin:0;background:#fff0f6;color:var(--dark);font-family:Nunito,sans-serif}
+button,input{font:inherit}
+button{border:0;cursor:pointer;font-weight:900;color:var(--dark)}
+button:active{transform:scale(.97)}
+header{height:65px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 18px;position:sticky;top:0;z-index:5;box-shadow:0 3px 15px #ad709522}
+.logo{font-size:25px;color:#df6e9e;font-weight:900}
+.coins{background:#fff0c8;border-radius:20px;padding:8px 13px;font-weight:900}
+main{max-width:950px;margin:auto;padding:15px}
+.screen{display:none}
+.screen.active{display:block}
+.panel{background:#fff;border-radius:25px;padding:22px;margin:12px 0;box-shadow:0 6px 22px #bd83a522}
 .center{text-align:center}
-h1,h2,h3{margin:8px 0}
-.big{font-size:65px;margin:12px}
-.primary{background:#ed8db5;color:white;padding:14px 25px;border-radius:18px;font-size:16px;box-shadow:0 4px 0 #d66f9a}
-.secondary{background:#eee2ff;padding:11px 17px;border-radius:14px;margin:4px}
-.option{background:white;border:2px solid #f5c8dc;border-radius:16px;padding:14px 10px;font-size:15px;margin:5px;min-width:95px}
-.option:hover{background:#fff0f6}
+.hero{padding:35px 15px;text-align:center;background:linear-gradient(140deg,#ffe1ed,#eee4ff);border:3px solid white;border-radius:28px}
+.hero h1{font-size:38px;margin:10px}
+.hero-art{font-size:85px}
+.primary{background:var(--pink);color:white;border-radius:17px;padding:13px 23px;box-shadow:0 4px 0 #d873a0}
+.secondary{background:var(--purple);border-radius:14px;padding:10px 16px;margin:4px}
+input{padding:13px;border:2px solid #f2c7dc;border-radius:14px;width:90%;max-width:300px}
+h2{margin:8px 0}
+.small{font-size:13px;color:#aa8ca6}
+.avatar{font-size:75px;background:#fff0f6;border-radius:25px;padding:15px;display:inline-block}
+.options{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:15px 0}
+.choice{background:#fff0f6;border:2px solid #f3c4da;border-radius:14px;padding:11px 14px}
+.choice.selected{background:#f9c6dc;border-color:#df6e9e}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.game{background:white;border:2px solid #f5c8dc;border-radius:20px;padding:17px;text-align:center;cursor:pointer}
-.game .emoji{font-size:42px}
-.game h3{color:#d66f9a}
-.muted{color:#a48ba8;font-size:13px}
-.hidden{display:none!important}
-#gameArea{min-height:330px}
-.progress{height:10px;background:#f3d8e7;border-radius:20px;overflow:hidden;margin:12px 0}
-.progress div{height:100%;background:#e986b0;width:0;transition:.3s}
-.choices{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin:18px 0}
-.result{font-size:45px}
-.tile{background:#fff;border:2px solid #f0c5dc;border-radius:12px;font-size:27px;padding:12px 0;min-width:0}
-.tile.selected{background:#ffd7e8;border-color:#e66b9b}
-#toast{min-height:25px;color:#d66f9a;font-weight:900}
-footer{text-align:center;padding:25px;color:#a48ba8;font-size:12px}
-@media(max-width:430px){.grid{gap:8px}.panel{padding:17px}.game{padding:12px}.option{min-width:85px}}
+.gamecard{background:white;border:2px solid #f6cde0;border-radius:22px;padding:16px;text-align:center;cursor:pointer;transition:.2s}
+.gamecard:hover{transform:translateY(-3px);background:#fff8fb}
+.gameicon{font-size:43px}
+.gamecard h3{margin:5px;color:#d66f9a}
+.profile{display:flex;align-items:center;gap:15px}
+.profile .avatar{font-size:45px;padding:8px}
+.workspace{background:linear-gradient(#fff9fc,#f8efff);border:2px solid white;border-radius:25px;padding:15px;min-height:400px}
+.counter{background:#fff;border-radius:18px;padding:13px;text-align:center;margin:10px 0}
+.objectgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:15px 0}
+.object{background:#fff;border:2px solid #f2c7dc;border-radius:16px;padding:12px 5px;min-height:90px;font-size:29px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.object span{font-size:12px;font-weight:800;margin-top:5px}
+.object.selected{background:#ffdce9;border-color:#dc70a0}
+.target{border:3px dashed #df9cbb;border-radius:20px;background:#fff;text-align:center;padding:22px;margin:12px 0;min-height:105px}
+.target strong{font-size:35px;display:block}
+.progress{height:10px;background:#f4dce9;border-radius:20px;overflow:hidden;margin:12px 0}
+.progress div{height:100%;background:#e77fac;width:0}
+#message{min-height:25px;text-align:center;font-weight:900;color:#d66f9a}
+#workspaceTitle{font-size:22px}
+.back{margin:5px 0 15px}
+footer{height:20px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,1fr)}.objectgrid{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
 <header>
  <div class="logo">🍓 Playberry</div>
- <div class="sub">a little world of fun and challenges ♡</div>
+ <div class="coins">🪙 <span id="coins">0</span></div>
 </header>
-
 <main>
-<section id="welcome" class="panel center">
- <div class="big">🍓</div>
- <h1>Welcome to Playberry!</h1>
- <p class="muted">Ready for a little adventure?</p>
- <button class="primary" onclick="showNickname()">PLAY NOW ✨</button>
+
+<section id="welcome" class="screen active">
+ <div class="hero">
+  <div class="hero-art">🍓</div>
+  <h1>Welcome to Playberry!</h1>
+  <p>Your own little world of creativity and fun.</p>
+  <button class="primary" onclick="show('create')">START PLAYING ✨</button>
+ </div>
 </section>
 
-<section id="nickname" class="panel center hidden">
- <div class="big">🎀</div>
- <h2>What should we call you?</h2>
- <p class="muted">Create your own player nickname.</p>
- <input id="nameInput" maxlength="16" placeholder="Your nickname" style="padding:14px;border:2px solid #f3c5dc;border-radius:14px;width:80%;font:inherit;text-align:center">
- <br><br>
- <button class="primary" onclick="saveName()">LET'S PLAY ♡</button>
-</section>
-
-<section id="home" class="hidden">
+<section id="create" class="screen">
  <div class="panel center">
-  <h2>Hi, <span id="playerName"></span>! 🌷</h2>
-  <p class="muted">Choose your game and complete all 20 levels!</p>
-  <button class="secondary" onclick="toggleMusic()" id="musicBtn">♫ Music: OFF</button>
- </div>
- <div class="grid">
-  <div class="game" onclick="openGame('bakery')"><div class="emoji">🎂</div><h3>Strawberry Bakery</h3><div class="muted">Bake delicious cakes!</div></div>
-  <div class="game" onclick="openGame('cafe')"><div class="emoji">☕</div><h3>Little Café Rush</h3><div class="muted">Remember the orders!</div></div>
-  <div class="game" onclick="openGame('fashion')"><div class="emoji">👗</div><h3>Fashion Studio</h3><div class="muted">Create the perfect outfit!</div></div>
-  <div class="game" onclick="openGame('garden')"><div class="emoji">🌷</div><h3>Strawberry Garden</h3><div class="muted">Grow and harvest!</div></div>
-  <div class="game" onclick="openGame('puzzle')" style="grid-column:1/-1"><div class="emoji">🍬</div><h3>Sweet Puzzle</h3><div class="muted">Match three candies!</div></div>
+  <h2>Let's create your player! 🎀</h2>
+  <p class="small">First, choose your nickname.</p>
+  <input id="nickname" maxlength="16" placeholder="Your nickname">
+  <h3>Choose your avatar</h3>
+  <div class="avatar" id="avatarPreview">👧🏻</div>
+  <p>Character</p>
+  <div class="options" id="faces">
+   <button class="choice selected" onclick="pick('face','👧🏻',this)">👧🏻</button>
+   <button class="choice" onclick="pick('face','👩🏻',this)">👩🏻</button>
+   <button class="choice" onclick="pick('face','🧑🏻',this)">🧑🏻</button>
+   <button class="choice" onclick="pick('face','👦🏻',this)">👦🏻</button>
+   <button class="choice" onclick="pick('face','👩🏽',this)">👩🏽</button>
+  </div>
+  <p>Outfit</p>
+  <div class="options" id="clothes">
+   <button class="choice selected" onclick="pick('clothes','👗',this)">👗</button>
+   <button class="choice" onclick="pick('clothes','👚',this)">👚</button>
+   <button class="choice" onclick="pick('clothes','🥼',this)">🥼</button>
+   <button class="choice" onclick="pick('clothes','🧥',this)">🧥</button>
+  </div>
+  <p>Accessory</p>
+  <div class="options" id="accessories">
+   <button class="choice selected" onclick="pick('accessory','🎀',this)">🎀</button>
+   <button class="choice" onclick="pick('accessory','🌸',this)">🌸</button>
+   <button class="choice" onclick="pick('accessory','👑',this)">👑</button>
+   <button class="choice" onclick="pick('accessory','🧢',this)">🧢</button>
+  </div>
+  <button class="primary" onclick="createPlayer()">CREATE MY PROFILE ♡</button>
  </div>
 </section>
 
-<section id="levels" class="panel hidden">
- <button class="secondary" onclick="goHome()">← Back</button>
- <div class="center">
-  <h2 id="levelTitle">Choose a level</h2>
-  <p class="muted">Complete a level to unlock the next one.</p>
+<section id="lobby" class="screen">
+ <div class="panel profile">
+  <div class="avatar" id="profileAvatar">👧🏻</div>
+  <div><h2 id="profileName">Player</h2><p class="small">Playberry player ♡</p></div>
+  <button class="secondary" onclick="editProfile()">Edit</button>
  </div>
- <div id="levelGrid" class="grid"></div>
+ <div class="hero">
+  <h2>Welcome to your world! 🏡</h2>
+  <p>Where would you like to go today?</p>
+  <div style="font-size:55px">🏘️ 🌳 🌷 🏡</div>
+ </div>
+ <h2>Choose your activity</h2>
+ <div class="grid" id="gameList"></div>
 </section>
 
-<section id="play" class="panel hidden">
- <button class="secondary" onclick="showLevels()">← Levels</button>
- <div class="center">
-  <h2 id="playTitle"></h2>
-  <p id="levelLabel" class="muted"></p>
-  <div class="progress"><div id="bar"></div></div>
-  <div id="gameArea"></div>
-  <div id="toast"></div>
+<section id="game" class="screen">
+ <button class="secondary back" onclick="show('lobby')">← Back to lobby</button>
+ <div class="workspace">
+  <div class="center">
+   <h2 id="workspaceTitle">Game</h2>
+   <p class="small" id="levelText">Level 1</p>
+   <div class="progress"><div id="bar"></div></div>
+  </div>
+  <div class="counter">
+   <h3 id="taskTitle">Let's get started!</h3>
+   <p id="instruction">Choose an object to begin.</p>
+  </div>
+  <div class="target" id="target">
+   <strong id="targetIcon">🥣</strong>
+   <span id="targetName">Workspace</span>
+  </div>
+  <div class="objectgrid" id="objects"></div>
+  <div id="message"></div>
+  <div class="center">
+   <button class="primary" id="nextButton" onclick="nextTask()" disabled>NEXT STEP →</button>
+  </div>
+ </div>
+</section>
+
+<section id="finish" class="screen">
+ <div class="panel center">
+  <div style="font-size:75px" id="finishIcon">🥳</div>
+  <h1 id="finishTitle">Great job!</h1>
+  <p id="finishText">You finished the activity!</p>
+  <h2>⭐⭐⭐</h2>
+  <p>🪙 Coins earned: <b id="earned">10</b></p>
+  <button class="primary" onclick="nextLevel()">NEXT LEVEL</button>
+  <button class="secondary" onclick="show('lobby')">LOBBY</button>
  </div>
 </section>
 </main>
-<footer>made with love and strawberries 🍓</footer>
 
 <script>
 const $=id=>document.getElementById(id);
-const games={
- bakery:{title:"Strawberry Bakery",icon:"🎂"},
- cafe:{title:"Little Café Rush",icon:"☕"},
- fashion:{title:"Fashion Studio",icon:"👗"},
- garden:{title:"Strawberry Garden",icon:"🌷"},
- puzzle:{title:"Sweet Puzzle",icon:"🍬"}
-};
-let name=localStorage.getItem("pbName")||"";
-let progress={};
-try{progress=JSON.parse(localStorage.getItem("pbProgress")||"{}")||{};}catch(e){progress={};}
-if(Array.isArray(progress))progress={};
-let current="",level=1,stage=0,mistakes=0,chosen=[],task={},moves=0,matched=0,board=[],selected=-1;
-let audio=null,musicOn=false;
-
-function save(){localStorage.setItem("pbProgress",JSON.stringify(progress));}
-function completed(g){return Number(progress[g]||0);}
-function unlocked(g){return Math.min(20,completed(g)+1);}
-function hideAll(){["welcome","nickname","home","levels","play"].forEach(x=>$(x).classList.add("hidden"));}
-function showNickname(){hideAll();$("nickname").classList.remove("hidden");}
-function saveName(){
- let v=$("nameInput").value.trim();
- if(!v){$("nameInput").focus();return;}
- name=v;localStorage.setItem("pbName",name);goHome();
-}
-function goHome(){
- hideAll();$("home").classList.remove("hidden");$("playerName").textContent=name||"Player";
-}
-function openGame(g){current=g;showLevels();}
-function showLevels(){
- hideAll();$("levels").classList.remove("hidden");
- $("levelTitle").textContent=games[current].icon+" "+games[current].title;
- $("levelGrid").innerHTML="";
- for(let i=1;i<=20;i++){
-  let b=document.createElement("button");
-  b.className="option";
-  b.textContent=i<=unlocked(current)?"⭐ Level "+i:"🔒 Level "+i;
-  b.disabled=i>unlocked(current);
-  b.style.opacity=b.disabled?".45":"1";
-  b.onclick=()=>startLevel(i);
-  $("levelGrid").appendChild(b);
- }
-}
-function startLevel(n){
- level=n;stage=0;mistakes=0;chosen=[];moves=0;matched=0;
- hideAll();$("play").classList.remove("hidden");
- $("playTitle").textContent=games[current].icon+" "+games[current].title;
- $("levelLabel").textContent="Level "+level+" / 20";
- $("bar").style.width="0%";$("toast").textContent="";
- if(current==="bakery")bakery();
- if(current==="cafe")cafe();
- if(current==="fashion")fashion();
- if(current==="garden")garden();
- if(current==="puzzle")puzzle();
-}
-function progressBar(p){$("bar").style.width=Math.max(0,Math.min(100,p))+"%";}
-function area(html){$("gameArea").innerHTML=html;}
-function say(t){$("toast").textContent=t;}
-function buttons(items,fn){
- let box=document.createElement("div");box.className="choices";
- items.forEach((item,i)=>{
-  let b=document.createElement("button");b.className="option";b.textContent=item;
-  b.onclick=()=>fn(i,item);box.appendChild(b);
- });
- $("gameArea").appendChild(box);
-}
-function win(){
- progress[current]=Math.max(completed(current),level);save();
- area(`<div class="result">🥳</div><h2>YOOHOO, ${name||"Baker"}!</h2><p>You completed Level ${level}!</p><h2>${mistakes===0?"⭐⭐⭐":mistakes<=2?"⭐⭐":"⭐"}</h2><p class="muted">A new level has been unlocked!</p><button class="primary" onclick="afterWin()">CONTINUE ♡</button>`);
- progressBar(100);
-}
-function afterWin(){
- if(level<20){startLevel(level+1);}else showLevels();
-}
-function wrong(msg){
- mistakes++;say(msg||"Oops! Try again. 💗");
-}
-
-/* STRAWBERRY BAKERY */
-const recipes=[
- {name:"Vanilla Cake",items:["Flour","Sugar","Milk","Eggs"],mix:["Flour","Sugar","Eggs","Milk"],frost:"Vanilla",top:"Strawberries"},
- {name:"Chocolate Cake",items:["Flour","Cocoa","Sugar","Milk","Eggs"],mix:["Flour","Cocoa","Sugar","Eggs","Milk"],frost:"Chocolate",top:"Choco chips"},
- {name:"Strawberry Shortcake",items:["Flour","Sugar","Milk","Eggs","Strawberries"],mix:["Flour","Sugar","Eggs","Milk"],frost:"Cream",top:"Strawberries"},
- {name:"Cupcakes",items:["Flour","Sugar","Butter","Milk","Eggs"],mix:["Butter","Sugar","Eggs","Flour","Milk"],frost:"Pink",top:"Sprinkles"},
- {name:"Celebration Cake",items:["Flour","Cocoa","Sugar","Butter","Milk","Eggs"],mix:["Butter","Sugar","Eggs","Flour","Cocoa","Milk"],frost:"Vanilla",top:"Strawberries"}
+const games=[
+ {id:"bakery",name:"Strawberry Bakery",icon:"🎂",desc:"Measure, mix and bake!",steps:[
+  ["Gather ingredients","Choose flour for your cake.","🥣","Mixing bowl",["🌾 Flour","🍬 Sugar","🥚 Eggs","🥛 Milk"],"🌾 Flour"],
+  ["Add sugar","Add the sugar to your bowl.","🥣","Mixing bowl",["🍬 Sugar","🧂 Salt","🍋 Lemon"],"🍬 Sugar"],
+  ["Add eggs","Crack the eggs into the bowl.","🥚","Mixing bowl",["🥚 Eggs","🍓 Strawberries","🧈 Butter"],"🥚 Eggs"],
+  ["Add milk","Pour the milk into the mixture.","🥛","Mixing bowl",["🥛 Milk","☕ Coffee","🧃 Juice"],"🥛 Milk"],
+  ["Mix the batter","Use the whisk to mix everything.","🥣","Batter bowl",["🥄 Whisk","🔪 Knife","🍴 Fork"],"🥄 Whisk"],
+  ["Prepare the pan","Grease the cake pan.","🧈","Cake pan",["🧈 Butter","🧂 Salt","🍯 Honey"],"🧈 Butter"],
+  ["Pour the batter","Pour the batter into the pan.","🎂","Cake pan",["🥣 Batter","🥛 Milk","🍬 Sugar"],"🥣 Batter"],
+  ["Bake the cake","Put the cake in the oven.","🔥","Oven",["🎂 Cake pan","🥄 Spoon","🍓 Berry"],"🎂 Cake pan"],
+  ["Add frosting","Decorate your cake.","🍰","Finished cake",["🍦 Frosting","🧂 Salt","🥛 Milk"],"🍦 Frosting"],
+  ["Finish decorating","Add strawberries on top.","🍓","Finished cake",["🍓 Strawberries","🥕 Carrot","🍋 Lemon"],"🍓 Strawberries"]
+ ]},
+ {id:"fashion",name:"Fashion Studio",icon:"👗",desc:"Create your own fashion!",steps:[
+  ["Choose fabric","Pick fabric for your dress.","🧵","Design table",["🌸 Floral fabric","💗 Pink fabric","💜 Purple fabric"],"🌸 Floral fabric"],
+  ["Choose scissors","Get your sewing scissors.","✂️","Work table",["✂️ Scissors","🥄 Spoon","🖌️ Brush"],"✂️ Scissors"],
+  ["Cut the fabric","Cut the fabric for your dress.","👗","Dress pattern",["📐 Pattern","📏 Ruler","🧸 Teddy"],"📐 Pattern"],
+  ["Sew the dress","Use the sewing machine.","🪡","Sewing table",["🪡 Sewing machine","📱 Phone","🖍️ Crayon"],"🪡 Sewing machine"],
+  ["Choose buttons","Add buttons to your design.","🔘","Dress",["🔘 Buttons","🍬 Candy","🌼 Flower"],"🔘 Buttons"],
+  ["Add a ribbon","Decorate your dress.","🎀","Dress",["🎀 Ribbon","🧶 Yarn","🧃 Juice"],"🎀 Ribbon"],
+  ["Choose a mannequin","Display your design.","🧍","Studio",["🧍 Mannequin","🪑 Chair","🛏️ Bed"],"🧍 Mannequin"],
+  ["Final styling","Add the finishing touch.","✨","Finished design",["✨ Sparkles","🧂 Salt","🍋 Lemon"],"✨ Sparkles"]
+ ]},
+ {id:"chef",name:"Little Chef Kitchen",icon:"🍳",desc:"Prepare delicious food!",steps:[
+  ["Wash vegetables","Wash your vegetables.","🥬","Kitchen sink",["🥬 Lettuce","🍅 Tomato","🥕 Carrot"],"🥬 Lettuce"],
+  ["Chop vegetables","Choose your cutting board.","🔪","Counter",["🔪 Knife","🥄 Spoon","🥤 Cup"],"🔪 Knife"],
+  ["Prepare the pan","Put a pan on the stove.","🍳","Stove",["🍳 Pan","🧁 Tray","🍽️ Plate"],"🍳 Pan"],
+  ["Add oil","Pour oil into the pan.","🫒","Pan",["🫒 Oil","🍯 Honey","🥛 Milk"],"🫒 Oil"],
+  ["Cook vegetables","Add the vegetables.","🥕","Pan",["🥕 Carrots","🍬 Candy","🍪 Cookie"],"🥕 Carrots"],
+  ["Stir the food","Use a spatula.","🥄","Pan",["🥄 Spatula","🔪 Knife","🍴 Fork"],"🥄 Spatula"],
+  ["Serve your dish","Choose a plate.","🍽️","Serving counter",["🍽️ Plate","🥣 Bowl","☕ Mug"],"🍽️ Plate"]
+ ]},
+ {id:"flowers",name:"Flower Shop",icon:"💐",desc:"Make beautiful bouquets!",steps:[
+  ["Choose flowers","Pick your main flower.","🌹","Flower table",["🌹 Rose","🌻 Sunflower","🌷 Tulip"],"🌹 Rose"],
+  ["Choose more flowers","Add a second flower.","🌷","Flower table",["🌷 Tulip","🍃 Leaf","🍄 Mushroom"],"🌷 Tulip"],
+  ["Trim stems","Prepare your flowers.","✂️","Work table",["✂️ Scissors","🥄 Spoon","🖌️ Brush"],"✂️ Scissors"],
+  ["Arrange bouquet","Put flowers together.","💐","Bouquet",["💐 Bouquet holder","🧸 Teddy","📦 Box"],"💐 Bouquet holder"],
+  ["Wrap bouquet","Choose wrapping paper.","🎁","Wrapping table",["🎀 Pink paper","💜 Purple paper","📰 Newspaper"],"🎀 Pink paper"],
+  ["Add ribbon","Tie your bouquet.","🎀","Finished bouquet",["🎀 Ribbon","🧵 Thread","🧶 Yarn"],"🎀 Ribbon"]
+ ]},
+ {id:"bubble",name:"Bubble Tea Shop",icon:"🧋",desc:"Make custom bubble tea!",steps:[
+  ["Choose a cup","Select the right cup.","🥤","Drink station",["🥤 Large cup","☕ Mug","🍵 Teapot"],"🥤 Large cup"],
+  ["Add tea","Choose your tea base.","🍵","Cup",["🍵 Black tea","🥛 Milk","🧃 Juice"],"🍵 Black tea"],
+  ["Add milk","Make it creamy.","🥛","Cup",["🥛 Milk","🧂 Salt","🍋 Lemon"],"🥛 Milk"],
+  ["Add pearls","Add tapioca pearls.","⚫","Cup",["⚫ Tapioca pearls","🍬 Sugar","🍓 Berry"],"⚫ Tapioca pearls"],
+  ["Add syrup","Choose strawberry syrup.","🍓","Cup",["🍓 Strawberry syrup","🍅 Tomato sauce","🫒 Oil"],"🍓 Strawberry syrup"],
+  ["Shake the drink","Mix everything together.","🧋","Shaker",["🧋 Shaker","🍴 Fork","🔪 Knife"],"🧋 Shaker"],
+  ["Serve customer","Add the lid and straw.","🥤","Finished drink",["🥤 Lid and straw","🍽️ Plate","🥣 Bowl"],"🥤 Lid and straw"]
+ ]},
+ {id:"pet",name:"Pet Salon",icon:"🐶",desc:"Take care of cute pets!",steps:[
+  ["Wash your pet","Choose pet shampoo.","🧴","Bath area",["🧴 Shampoo","🧽 Sponge","🪥 Toothbrush"],"🧴 Shampoo"],
+  ["Rinse the fur","Use clean water.","🚿","Bath area",["🚿 Shower","🧹 Broom","🧺 Basket"],"🚿 Shower"],
+  ["Dry the fur","Use a hair dryer.","💨","Grooming table",["💨 Hair dryer","🪮 Comb","🎀 Ribbon"],"💨 Hair dryer"],
+  ["Brush the fur","Make the fur neat.","🪮","Grooming table",["🪮 Brush","🔪 Knife","🥄 Spoon"],"🪮 Brush"],
+  ["Choose an accessory","Make your pet cute.","🎀","Styling table",["🎀 Bow","👑 Crown","🧢 Hat"],"🎀 Bow"]
+ ]},
+ {id:"room",name:"Dream Room Designer",icon:"🏡",desc:"Decorate your dream room!",steps:[
+  ["Choose wallpaper","Pick your wall design.","🌸","Room wall",["🌸 Floral","💗 Pink","💜 Lavender"],"🌸 Floral"],
+  ["Place a bed","Choose your bedroom bed.","🛏️","Room",["🛏️ Bed","🪑 Chair","🛁 Bathtub"],"🛏️ Bed"],
+  ["Add a rug","Choose a floor rug.","🧶","Room floor",["🧶 Soft rug","🪴 Plant","📺 TV"],"🧶 Soft rug"],
+  ["Add a lamp","Light up your room.","💡","Bedside table",["💡 Lamp","🍳 Pan","🥤 Cup"],"💡 Lamp"],
+  ["Add decorations","Choose a plant.","🪴","Room",["🪴 Plant","🔪 Knife","🧁 Cake"],"🪴 Plant"],
+  ["Final touch","Add a cute picture.","🖼️","Room wall",["🖼️ Picture","🧹 Broom","🧂 Salt"],"🖼️ Picture"]
+ ]},
+ {id:"garden",name:"Strawberry Garden",icon:"🌱",desc:"Grow your own garden!",steps:[
+  ["Prepare soil","Choose your gardening tool.","🪏","Garden bed",["🪏 Spade","🥄 Spoon","✂️ Scissors"],"🪏 Spade"],
+  ["Plant seeds","Choose strawberry seeds.","🌱","Soil",["🌱 Strawberry seeds","🌷 Tulip","🌻 Sunflower"],"🌱 Strawberry seeds"],
+  ["Water the plant","Give your plant water.","💧","Garden bed",["🚿 Watering can","🧴 Shampoo","🧋 Cup"],"🚿 Watering can"],
+  ["Add compost","Feed your growing plant.","🍂","Garden bed",["🍂 Compost","🍬 Candy","🧂 Salt"],"🍂 Compost"],
+  ["Harvest berries","Pick ripe strawberries.","🍓","Garden basket",["🍓 Strawberries","🍋 Lemons","🍅 Tomatoes"],"🍓 Strawberries"]
+ ]}
 ];
-let recipe;
-function bakery(){
- recipe=recipes[Math.min(4,Math.floor((level-1)/4))];
- stage=0;chosen=[];
- bakeryStage();
+let player={name:"",face:"👧🏻",clothes:"👗",accessory:"🎀"};
+let coins=0,levels={},game=null,step=0,selected=null;
+try{
+ player={...player,...JSON.parse(localStorage.getItem("pbPlayer")||"{}")};
+ levels=JSON.parse(localStorage.getItem("pbLevels")||"{}")||{};
+ coins=Number(localStorage.getItem("pbCoins")||0);
+}catch(e){}
+function save(){
+ localStorage.setItem("pbPlayer",JSON.stringify(player));
+ localStorage.setItem("pbLevels",JSON.stringify(levels));
+ localStorage.setItem("pbCoins",coins);
 }
-function bakeryStage(){
- $("levelLabel").textContent="Level "+level+" • "+recipe.name;
- progressBar(stage*25);
- if(stage===0){
-  area(`<div class="big">🥣</div><h2>Step 1: Gather ingredients</h2><p>Choose all the ingredients for your ${recipe.name}.</p><p class="muted">Selected: <span id="picked">0</span> / ${recipe.items.length}</p><div id="ingredientChoices" class="choices"></div><button class="primary" onclick="checkIngredients()">NEXT STEP →</button>`);
-  let all=[...recipe.items,"Salt","Pepper","Ketchup","Lemon"];
-  all.sort(()=>Math.random()-.5);
-  buttons(all,(i,item)=>{
-   if(chosen.includes(item))return;
-   chosen.push(item);$("picked").textContent=chosen.length;
-  });
- }else if(stage===1){
-  area(`<div class="big">🥄</div><h2>Step 2: Mix the batter</h2><p>Tap the ingredients in the correct order!</p><p id="mixProgress" class="muted">0 / ${recipe.mix.length}</p>`);
-  buttons([...recipe.mix].sort(()=>Math.random()-.5),(i,item)=>{
-   if(item===recipe.mix[chosen.length]){
-    chosen.push(item);$("mixProgress").textContent=chosen.length+" / "+recipe.mix.length;
-    if(chosen.length===recipe.mix.length){say("Perfect mixing! ✨");setTimeout(()=>{stage=2;chosen=[];bakeryStage();},600);}
-   }else wrong("Not quite! Follow the recipe order.");
-  });
- }else if(stage===2){
-  area(`<div class="big">🔥</div><h2>Step 3: Bake the cake</h2><p>Preheat the oven, then bake your cake.</p><h3 id="ovenText">Oven is ready?</h3><button class="primary" onclick="bakeCake()">START BAKING</button>`);
+function show(id){
+ document.querySelectorAll(".screen").forEach(x=>x.classList.remove("active"));
+ $(id).classList.add("active");
+ if(id==="lobby")renderLobby();
+ $("coins").textContent=coins;
+}
+function pick(type,value,btn){
+ player[type]=value;
+ btn.parentElement.querySelectorAll("button").forEach(b=>b.classList.remove("selected"));
+ btn.classList.add("selected");
+ updateAvatar();
+}
+function updateAvatar(){
+ $("avatarPreview").textContent=player.face+" "+player.clothes+" "+player.accessory;
+}
+function createPlayer(){
+ let n=$("nickname").value.trim()||player.name;
+ if(!n){alert("Please enter your nickname!");return;}
+ player.name=n;save();show("lobby");
+}
+function editProfile(){
+ $("nickname").value=player.name;
+ show("create");updateAvatar();
+}
+function renderLobby(){
+ $("profileName").textContent=player.name||"Player";
+ $("profileAvatar").textContent=player.face+" "+player.clothes+" "+player.accessory;
+ $("coins").textContent=coins;
+ $("gameList").innerHTML="";
+ games.forEach(g=>{
+  let card=document.createElement("div");
+  card.className="gamecard";
+  card.innerHTML=`<div class="gameicon">${g.icon}</div><h3>${g.name}</h3><p class="small">${g.desc}</p><p class="small">⭐ Level ${Math.min(20,(levels[g.id]||0)+1)}</p>`;
+  card.onclick=()=>openGame(g.id);
+  $("gameList").appendChild(card);
+ });
+}
+function openGame(id){
+ game=games.find(g=>g.id===id);step=0;show("game");renderTask();
+}
+function renderTask(){
+ let tasks=game.steps;
+ let t=tasks[step%tasks.length];
+ selected=null;
+ $("workspaceTitle").textContent=game.icon+" "+game.name;
+ $("levelText").textContent="Level "+Math.min(20,(levels[game.id]||0)+1)+" • Task "+(step+1)+" of "+tasks.length;
+ $("taskTitle").textContent=t[0];
+ $("instruction").textContent=t[1];
+ $("targetIcon").textContent=t[2];
+ $("targetName").textContent=t[3];
+ $("bar").style.width=(step/tasks.length*100)+"%";
+ $("message").textContent="Choose the correct object below.";
+ $("nextButton").disabled=true;
+ $("nextButton").textContent=step===tasks.length-1?"FINISH ACTIVITY 🎉":"NEXT STEP →";
+ $("objects").innerHTML="";
+ t[4].forEach((item,i)=>{
+  let b=document.createElement("button");
+  b.className="object";b.innerHTML=item.split(" ")[0]+"<span>"+item.substring(item.indexOf(" ")+1)+"</span>";
+  b.onclick=()=>useObject(i,t,b);
+  $("objects").appendChild(b);
+ });
+}
+function useObject(i,t,btn){
+ if($("nextButton").disabled===false)return;
+ let item=t[4][i];
+ let correct=item===t[5];
+ if(correct){
+  document.querySelectorAll(".object").forEach(b=>b.classList.remove("selected"));
+  btn.classList.add("selected");
+  $("targetIcon").textContent=t[2];
+  $("message").textContent="Perfect! "+item+" added! ✨";
+  $("nextButton").disabled=false;
  }else{
-  area(`<div class="big">🎂</div><h2>Step 4: Decorate!</h2><p>Choose the correct frosting and topping.</p><p id="decorText">Choose ${recipe.frost} frosting.</p>`);
-  let options=["Vanilla","Chocolate","Cream","Pink"];
-  buttons(options,(i,item)=>{
-   if(stage===3){
-    if(item===recipe.frost){stage=4;$("decorText").textContent="Now choose "+recipe.top+"!";say("Lovely frosting! 💗");}
-    else wrong("Try another frosting!");
-   }else{}
-  });
-  // Topping choices appear after frosting selection.
-  const decorate=()=>{
-   if(stage===4){
-    $("decorText").textContent="Now choose "+recipe.top+"!";
-    buttons(["Strawberries","Choco chips","Sprinkles","Blueberries"],(i,item)=>{
-     if(item===recipe.top){say("Beautiful cake!");setTimeout(win,500);}
-     else wrong("Try a different topping!");
-    });
-   }
-  };
-  window.decorate=decorate;
+  $("message").textContent="Oops! That's not the right tool. Try again! 💗";
  }
 }
-function checkIngredients(){
- if(recipe.items.every(x=>chosen.includes(x))&&chosen.length===recipe.items.length){
-  stage=1;chosen=[];say("All ingredients ready!");bakeryStage();
- }else wrong("Check your ingredients again!");
+function nextTask(){
+ step++;
+ if(step>=game.steps.length){finishGame();return;}
+ renderTask();
 }
-function bakeCake(){
- $("ovenText").textContent="Baking... 🧁";
- say("Wait for your cake to bake!");
- setTimeout(()=>{stage=3;bakeryStage();},1800);
+function finishGame(){
+ let old=levels[game.id]||0;
+ levels[game.id]=Math.min(20,Math.max(old,old+1));
+ coins+=10;save();
+ $("finishIcon").textContent="🥳";
+ $("finishTitle").textContent="YOOHOO, "+(player.name||"Player")+"!";
+ $("finishText").textContent="You completed "+game.name+"!";
+ $("earned").textContent="10";
+ show("finish");
 }
-// Update bakery frosting step and topping display.
-const oldBakeryStage=bakeryStage;
-bakeryStage=function(){
- oldBakeryStage();
- if(current==="bakery"&&stage===3){
-  const box=$("gameArea");
-  const original=box.querySelector(".choices");
-  if(original){
-   const btns=[...original.querySelectorAll("button")];
-   btns.forEach(b=>{
-    b.onclick=()=>{
-     if(b.textContent===recipe.frost){
-      stage=4;say("Lovely frosting! 💗");
-      $("decorText").textContent="Now choose "+recipe.top+"!";
-      original.remove();
-      buttons(["Strawberries","Choco chips","Sprinkles","Blueberries"],(i,item)=>{
-       if(item===recipe.top){say("Beautiful cake!");setTimeout(win,500);}
-       else wrong("Try a different topping!");
-      });
-     }else wrong("Try another frosting!");
-    };
-   });
-  }
- }
-};
-
-/* LITTLE CAFE */
-function cafe(){
- const drinks=["Iced Coffee","Strawberry Milk","Hot Chocolate","Milk Tea"];
- const sweets=["Cupcake","Donut","Cookie","Cake Slice"];
- task={drink:drinks[(level-1)%4],sweet:sweets[Math.floor((level-1)/2)%4]};
- stage=0;chosen=[];
- area(`<div class="big">🧑‍🍳</div><h2>Customer Order</h2><div class="panel"><h3>“Hello! I'd like...</h3><h3>🥤 ${task.drink}</h3><h3>🍰 ${task.sweet}</h3><p>Can you prepare my order?</p></div><p>Choose the correct drink.</p>`);
- buttons(drinks,(i,x)=>{
-  if(x===task.drink){
-   area(`<div class="big">🥤</div><h2>Great! Now choose the dessert.</h2>`);
-   buttons(sweets,(j,y)=>{if(y===task.sweet)win();else wrong("That's not the customer's dessert!");});
-  }else wrong("Wrong drink! Read the order carefully.");
- });
+function nextLevel(){
+ if(game && (levels[game.id]||0)<20){step=0;show("game");renderTask();}
+ else show("lobby");
 }
-
-/* FASHION STUDIO */
-function fashion(){
- const outfits=["Pink Dress","Blue Jacket","Purple Skirt","Yellow Hoodie"];
- const accessories=["Bow","Sunglasses","Pearl Necklace","Star Bag"];
- task={outfit:outfits[(level-1)%4],accessory:accessories[Math.floor((level-1)/2)%4]};
- stage=0;
- area(`<div class="big">👗</div><h2>Fashion Request</h2><div class="panel"><h3>“Please style me with:</h3><h3>👚 ${task.outfit}</h3><h3>🎀 ${task.accessory}</h3></div><p>Choose the outfit first.</p>`);
- buttons(outfits,(i,x)=>{
-  if(x===task.outfit){
-   area(`<div class="big">👜</div><h2>Now choose an accessory!</h2>`);
-   buttons(accessories,(j,y)=>{if(y===task.accessory)win();else wrong("That accessory doesn't match the request!");});
-  }else wrong("Try again! Check the requested outfit.");
- });
+if(player.name){
+ show("lobby");
+}else{
+ show("welcome");
 }
-
-/* STRAWBERRY GARDEN */
-function garden(){
- const steps=["Dig a small hole 🪏","Plant the seed 🌱","Water the plant 💧","Harvest the strawberries 🍓"];
- let order=level%2===0?[1,0,2,3]:[0,1,2,3];
- let step=0;
- area(`<div class="big">🌱</div><h2>Grow your garden!</h2><p>Complete each gardening task in the right order.</p><p id="gardenStep">Task 1 of 4</p>`);
- buttons(steps,(i,x)=>{
-  if(i===order[step]){
-   step++;$("gardenStep").textContent="Task "+(step+1)+" of 4";
-   progressBar(step*25);
-   if(step===4){area(`<div class="big">🍓🍓🍓</div><h2>Harvest complete!</h2>`);setTimeout(win,600);}
-   else say("Great gardening! 🌷");
-  }else wrong("Not yet! Follow the gardening steps.");
- });
-}
-
-/* SWEET PUZZLE - MATCH THREE */
-const candies=["🍓","🍬","🍇","🍊"];
-function puzzle(){
- moves=12+Math.min(level,8);matched=0;selected=-1;
- board=Array.from({length:16},()=>candies[Math.floor(Math.random()*4)]);
- renderPuzzle();
-}
-function renderPuzzle(){
- area(`<div class="big">🍭</div><h2>Match 3 candies!</h2><p>Tap two neighboring tiles to swap them.</p><p>Moves left: <b id="moves">${moves}</b> • Matches: <b id="matches">${matched}</b> / ${Math.min(3+Math.floor(level/4),7)}</p><div id="board" style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:330px;margin:15px auto"></div>`);
- board.forEach((c,i)=>{
-  let b=document.createElement("button");b.className="tile"+(selected===i?" selected":"");b.textContent=c;
-  b.onclick=()=>tapTile(i);$("board").appendChild(b);
- });
-}
-function tapTile(i){
- if(selected===-1){selected=i;renderPuzzle();return;}
- let near=Math.abs(selected-i)===1||Math.abs(selected-i)===4;
- if(!near){selected=i;renderPuzzle();return;}
- let a=selected,b=i;selected=-1;
- [board[a],board[b]]=[board[b],board[a]];
- let hits=findMatches();
- if(!hits.length){
-  [board[a],board[b]]=[board[b],board[a]];
-  say("No match! Try another swap.");
- }else{
-  hits.forEach(k=>board[k]=candies[Math.floor(Math.random()*4)]);
-  matched+=hits.length;
-  say("Sweet match! 🍬");
- }
- moves--;renderPuzzle();
- if(matched>=Math.min(3+Math.floor(level/4),7)){setTimeout(win,300);}
- else if(moves<=0){setTimeout(()=>area(`<div class="result">🥺</div><h2>Almost!</h2><p>Try the puzzle again.</p><button class="primary" onclick="startLevel(level)">TRY AGAIN</button>`),300);}
-}
-function findMatches(){
- let hits=new Set();
- for(let r=0;r<4;r++)for(let c=0;c<4;c++){
-  let i=r*4+c;
-  if(c<2&&board[i]===board[i+1]&&board[i]===board[i+2]){hits.add(i);hits.add(i+1);hits.add(i+2);}
-  if(r<2&&board[i]===board[i+4]&&board[i]===board[i+8]){hits.add(i);hits.add(i+4);hits.add(i+8);}
- }
- return [...hits];
-}
-
-/* MUSIC */
-let musicContext=null;
-function toggleMusic(){
- musicOn=!musicOn;
- $("musicBtn").textContent="♫ Music: "+(musicOn?"ON":"OFF");
- if(musicOn){
-  try{
-   musicContext=musicContext||new(window.AudioContext||window.webkitAudioContext)();
-   let notes=[523,659,784,659],n=0;
-   clearInterval(window.musicTimer);
-   window.musicTimer=setInterval(()=>{
-    if(!musicOn)return;
-    let osc=musicContext.createOscillator(),gain=musicContext.createGain();
-    osc.frequency.value=notes[n++%notes.length];gain.gain.value=.035;
-    osc.connect(gain);gain.connect(musicContext.destination);
-    osc.start();gain.gain.exponentialRampToValueAtTime(.001,musicContext.currentTime+.25);osc.stop(musicContext.currentTime+.26);
-   },400);
-  }catch(e){}
- }else clearInterval(window.musicTimer);
-}
-
-if(name){goHome();}else{hideAll();$("welcome").classList.remove("hidden");}
+updateAvatar();
 </script>
 </body>
 </html>
